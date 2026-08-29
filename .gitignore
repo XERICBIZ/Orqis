@@ -1,0 +1,11 @@
+
+# Full AAS source repository — skills are copied selectively into .agent/skills/
+agentic-awesome-skills/
+
+# Flutter generated/build files
+carescan/build/
+carescan/.dart_tool/
+carescan/.flutter-plugins
+carescan/.flutter-plugins-dependencies
+carescan/.packages
+carescan/.pub-cache/
