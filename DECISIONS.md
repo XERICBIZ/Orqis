@@ -187,3 +187,50 @@ This document records durable architectural, product, and engineering decisions 
 | **Rationale** | Co-location is idiomatic in Dart/Flutter projects and was the layout established when T-ARCH-02 and T-DATA-01 tests were written. Moving tests to `test/unit/` would be pure reorganisation with no coverage gain, violating the minimal-change rule. All tests pass under `flutter test`. |
 | **Consequences** | The TASKS.md validation command `flutter test test/unit/` is not literally honoured; `flutter test` (full suite) is used instead. |
 | **Alternatives** | Move all unit tests to `test/unit/` — rejected as speculative reorganisation with no functional benefit. |
+
+---
+
+## DEC-012: FastAPI & Qiskit Aer Stack for Group 3 Backend and QML Engine
+
+| Field | Value |
+|---|---|
+| **ID** | DEC-012 |
+| **Date** | 2026-08-30 |
+| **Status** | ACCEPTED |
+| **Context** | Group 3 requires an asynchronous API gateway and a local-first, hardware-aware Quantum Machine Learning pipeline implementing amplitude encoding and a Variational Quantum Classifier (VQC). |
+| **Decision** | Use FastAPI + Pydantic v2 + SQLAlchemy for backend services and Qiskit + Qiskit Aer (`AerSimulator`) for quantum circuit execution. Real IBM Quantum credentials remain strictly optional and are never required for local dev or tests. |
+| **Rationale** | Qiskit and Qiskit Aer provide exact compliance with the research methodology in `QuOra.pdf` (parameterized $R_z(\psi)R_y(\phi)$ rotations, hardware coupling topology, and Pauli-$Z$ measurement). Decoupling the execution layer ensures simulation runs with zero cloud credentials. |
+| **Consequences** | Python backend and QML algorithms execute locally and can be containerized via Docker Compose. |
+| **Alternatives** | PennyLane (rejected to maintain direct alignment with Qiskit NISQ hardware transpilation); Custom matrix simulator (rejected per project constraint). |
+
+---
+
+## DEC-013: Relational Data Model and HL7 FHIR R4 Interoperability
+
+| Field | Value |
+|---|---|
+| **ID** | DEC-013 |
+| **Date** | 2026-08-30 |
+| **Status** | ACCEPTED |
+| **Context** | The backend must persist screening events with data minimization and provide interoperable clinical records matching Group 1's Flutter client contract and healthcare data exchange standards. |
+| **Decision** | Implement SQLite/PostgreSQL tables using UUID v4 pseudonymous keys (`patients`, `screenings`, `screening_results`, `audit_logs`). Pydantic models expose camelCase aliases matching Group 1 Flutter models (`assessmentId`, `riskLevel`, `details`) and export HL7 FHIR R4 `Observation` and `RiskAssessment` resources. |
+| **Rationale** | Ensures zero friction with Group 1's Flutter models while meeting clinical compliance, auditability, and interoperability requirements. |
+| **Consequences** | Seamless integration between frontend and backend with full FHIR compliance. |
+| **Alternatives** | Raw unstructured JSON blobs — rejected due to lack of type safety and query performance. |
+
+---
+
+## DEC-014: Standard Dart HTTP Client and Remote Integration Layer
+
+| Field | Value |
+|---|---|
+| **ID** | DEC-014 |
+| **Date** | 2026-08-30 |
+| **Status** | ACCEPTED |
+| **Context** | Flutter mobile client requires communication with FastAPI backend endpoints (`/api/screening/analyze` and `/api/patients/{id}/history`) across Android emulator, iOS simulator, and physical iPhone with robust error translation. |
+| **Decision** | Use standard library `dart:io` `HttpClient` in `AssessmentRemoteDataSourceImpl` with `ApiConstants` dynamic base URL resolution (`10.0.2.2:8000` on Android emulator, `localhost:8000` on iOS simulator, configurable `--dart-define=BACKEND_BASE_URL` or `setBaseUrl` for physical devices). Translate socket/timeout exceptions to `NetworkFailure` and non-2xx status to `ServerFailure` within `ApiAssessmentRepository`. |
+| **Rationale** | Avoids introducing heavy external networking packages when standard Dart libraries fulfill all timeout, JSON serialization, and streaming requirements cleanly. Preserves domain `Result<T>` pattern and allows `MockAssessmentRepository` to remain intact for tests. |
+| **Consequences** | Zero dependency bloat in `pubspec.yaml`; clean separation between data source and domain repository. |
+| **Alternatives** | Dio / Http package (rejected to avoid unnecessary dependency churn). |
+
+

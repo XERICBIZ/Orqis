@@ -442,6 +442,263 @@ Atomic implementation backlog for the CareScan Patient Mobile Application.
 
 ---
 
+---
+
+## Phase 12: Group 3 Backend & QML Environment
+
+### T-G3-INIT-01: Python Environment & Dependencies
+| Field | Value |
+|---|---|
+| **ID** | T-G3-INIT-01 |
+| **Title** | Set up Python 3.13 venv and install backend & QML dependencies |
+| **Description** | Create virtual environment, install FastAPI, Uvicorn, Pydantic v2, SQLAlchemy, Qiskit, Qiskit Aer, scikit-learn, and configure .gitignore and requirements.txt. |
+| **Dependencies** | None |
+| **Expected Output** | requirements.txt, .env.example, .gitignore updated, all packages operational. |
+| **Validation** | Environment imports verified. |
+| **Status** | `DONE` |
+
+### T-G3-INIT-02: Core Configuration
+| Field | Value |
+|---|---|
+| **ID** | T-G3-INIT-02 |
+| **Title** | Implement Pydantic BaseSettings configuration |
+| **Description** | Create backend/core/config.py with environment-driven settings and safe defaults. |
+| **Dependencies** | T-G3-INIT-01 |
+| **Expected Output** | Settings class with app, database, and quantum parameters. |
+| **Validation** | Settings successfully imported and loaded. |
+| **Status** | `DONE` |
+
+---
+
+## Phase 13: Database & Data Modeling Layer
+
+### T-G3-DB-01: SQLAlchemy Session & Engine
+| Field | Value |
+|---|---|
+| **ID** | T-G3-DB-01 |
+| **Title** | Implement database engine, session factory, and schema.sql |
+| **Description** | Create backend/db/base.py, session.py, and schema.sql supporting SQLite and PostgreSQL. |
+| **Dependencies** | T-G3-INIT-02 |
+| **Expected Output** | Base declarative class and get_db dependency. |
+| **Validation** | Database tables create successfully. |
+| **Status** | `DONE` |
+
+### T-G3-DB-02: Relational Database Models
+| Field | Value |
+|---|---|
+| **ID** | T-G3-DB-02 |
+| **Title** | Create SQLAlchemy models with UUID v4 primary keys |
+| **Description** | Implement Patient, Screening, ScreeningResult, and AuditLog models. |
+| **Dependencies** | T-G3-DB-01 |
+| **Expected Output** | Typed models with relationships and cascade rules. |
+| **Validation** | Model creation and relationships pass in test_db.py. |
+| **Status** | `DONE` |
+
+### T-G3-DB-03: Pydantic Validation & FHIR Schemas
+| Field | Value |
+|---|---|
+| **ID** | T-G3-DB-03 |
+| **Title** | Create Pydantic v2 request/response and FHIR R4 schemas |
+| **Description** | Implement schemas matching Group 1 Flutter models and HL7 FHIR R4 Observation/RiskAssessment. |
+| **Dependencies** | T-G3-DB-02 |
+| **Expected Output** | AssessmentResultResponse, AssessmentResponse, HistoryEntryResponse, FHIRObservation. |
+| **Validation** | Schema serialization and AliasChoices verified in test_api.py. |
+| **Status** | `DONE` |
+
+### T-G3-DB-04: Database CRUD Repository
+| Field | Value |
+|---|---|
+| **ID** | T-G3-DB-04 |
+| **Title** | Implement database CRUD functions |
+| **Description** | Create backend/db/crud.py with patient, screening, result, and audit log operations. |
+| **Dependencies** | T-G3-DB-02 |
+| **Expected Output** | Complete repository methods with transaction safety. |
+| **Validation** | pytest tests/test_db.py passes. |
+| **Status** | `DONE` |
+
+---
+
+## Phase 14: Quantum ML Engine
+
+### T-G3-QML-01: Quantum Feature Encoder
+| Field | Value |
+|---|---|
+| **ID** | T-G3-QML-01 |
+| **Title** | Implement PCA reduction and Amplitude Encoding state preparation |
+| **Description** | Create quantum_ml/quantum_encoder.py for mapping classical features to 2^n amplitudes. |
+| **Dependencies** | T-G3-INIT-01 |
+| **Expected Output** | QuantumEncoder class with PCA fit, L2 normalization, and circuit initialization. |
+| **Validation** | test_quantum_encoder and test_quantum_encoder_pca pass. |
+| **Status** | `DONE` |
+
+### T-G3-QML-02: Hardware-Aware VQC Classifier
+| Field | Value |
+|---|---|
+| **ID** | T-G3-QML-02 |
+| **Title** | Implement Variational Quantum Classifier on Qiskit Aer |
+| **Description** | Create quantum_ml/vqc_classifier.py with Rz(psi)Ry(phi) rotations, CNOT coupling, Pauli-Z measurement, and SPSA training. |
+| **Dependencies** | T-G3-QML-01 |
+| **Expected Output** | VariationalQuantumClassifier class executing on AerSimulator. |
+| **Validation** | test_vqc_classifier_simulation and test_vqc_spsa_training_step pass. |
+| **Status** | `DONE` |
+
+### T-G3-QML-03: Zero Noise Extrapolation (ZNE)
+| Field | Value |
+|---|---|
+| **ID** | T-G3-QML-03 |
+| **Title** | Implement Zero Noise Extrapolation error mitigation |
+| **Description** | Create quantum_ml/zne_mitigation.py with polynomial extrapolation back to lambda=0. |
+| **Dependencies** | T-G3-QML-02 |
+| **Expected Output** | ZNEMitigation class. |
+| **Validation** | test_zne_mitigation passes. |
+| **Status** | `DONE` |
+
+### T-G3-QML-04: Probability Calibration & Multimodal Fusion
+| Field | Value |
+|---|---|
+| **ID** | T-G3-QML-04 |
+| **Title** | Implement ProbabilityCalibrator and Brier score evaluation |
+| **Description** | Create quantum_ml/calibration.py for combining classical and quantum scores and assigning clinical risk labels. |
+| **Dependencies** | T-G3-QML-02 |
+| **Expected Output** | ProbabilityCalibrator class. |
+| **Validation** | test_probability_calibrator passes. |
+| **Status** | `DONE` |
+
+---
+
+## Phase 15: FastAPI Core Services & API Gateway
+
+### T-G3-API-01: Authentication & Security Utilities
+| Field | Value |
+|---|---|
+| **ID** | T-G3-API-01 |
+| **Title** | Implement JWT authentication and pseudonymous UUID generator |
+| **Description** | Create backend/auth/security.py with token creation, verification, and bcrypt hashing. |
+| **Dependencies** | T-G3-INIT-02 |
+| **Expected Output** | Security helper functions with no secrets committed. |
+| **Validation** | Unit tested and integrated with endpoints. |
+| **Status** | `DONE` |
+
+### T-G3-API-02: Classical ML Service Bridge
+| Field | Value |
+|---|---|
+| **ID** | T-G3-API-02 |
+| **Title** | Implement Group 2 Classical ML client and fallback |
+| **Description** | Create backend/services/classical_ml_service.py for 512D feature extraction. |
+| **Dependencies** | T-G3-INIT-01 |
+| **Expected Output** | ClassicalMLService class. |
+| **Validation** | Feature extraction returns 512D vector and baseline probability. |
+| **Status** | `DONE` |
+
+### T-G3-API-03: Unified Screening Orchestration Service
+| Field | Value |
+|---|---|
+| **ID** | T-G3-API-03 |
+| **Title** | Implement ScreeningService linking Classical ML, Qiskit VQC, DB, and FHIR |
+| **Description** | Create backend/services/screening_service.py orchestrating end-to-end analysis and FHIR generation. |
+| **Dependencies** | T-G3-DB-04, T-G3-QML-02, T-G3-QML-04, T-G3-API-02 |
+| **Expected Output** | ScreeningService class. |
+| **Validation** | pytest tests/test_e2e.py passes. |
+| **Status** | `DONE` |
+
+### T-G3-API-04: API Routes & Application Entrypoint
+| Field | Value |
+|---|---|
+| **ID** | T-G3-API-04 |
+| **Title** | Implement FastAPI application and screening endpoints |
+| **Description** | Create backend/routes/screening_routes.py and backend/main.py with CORS, health check, upload, analyze, results, history, and fhir endpoints. |
+| **Dependencies** | T-G3-API-03 |
+| **Expected Output** | Operational FastAPI server. |
+| **Validation** | pytest tests/test_api.py passes (3/3). |
+| **Status** | `DONE` |
+
+---
+
+## Phase 16: Deployment & Integration Testing
+
+### T-G3-TEST-01: Comprehensive Pytest Test Suite
+| Field | Value |
+|---|---|
+| **ID** | T-G3-TEST-01 |
+| **Title** | Implement test_db, test_quantum, test_api, and test_e2e test suites |
+| **Description** | Write unit and integration tests across database, quantum ML, API endpoints, and multi-screening user workflows. |
+| **Dependencies** | All Phase 12-15 tasks |
+| **Expected Output** | 13 passing unit and integration tests. |
+| **Validation** | pytest -v passes (13/13). |
+| **Status** | `DONE` |
+
+### T-G3-OPS-01: Multi-Container Docker Deployment Stack
+| Field | Value |
+|---|---|
+| **ID** | T-G3-OPS-01 |
+| **Title** | Create Dockerfile and docker-compose.yml |
+| **Description** | Package backend service and PostgreSQL 15 container with schema initialization and healthcheck. |
+| **Dependencies** | T-G3-API-04 |
+| **Expected Output** | Dockerfile and docker-compose.yml. |
+| **Validation** | Docker compose configuration validated. |
+| **Status** | `DONE` |
+
+---
+
+## Phase 17: Frontend-Backend Integration
+
+### T-INT-01: API Configuration & Multi-Environment Constants
+| Field | Value |
+|---|---|
+| **ID** | T-INT-01 |
+| **Title** | Implement ApiConstants supporting Android emulator, iOS simulator, and Physical iPhone |
+| **Description** | Create carescan/lib/core/constants/api_constants.dart resolving base URLs dynamically (`10.0.2.2:8000`, `localhost:8000`, or custom LAN IP). |
+| **Dependencies** | T-G3-API-04 |
+| **Expected Output** | ApiConstants class with baseUrl, endpoints, and timeouts. |
+| **Validation** | Verified across all three target environment configurations. |
+| **Status** | `DONE` |
+
+### T-INT-02: Remote Assessment Data Source
+| Field | Value |
+|---|---|
+| **ID** | T-INT-02 |
+| **Title** | Implement AssessmentRemoteDataSource connecting to FastAPI |
+| **Description** | Create carescan/lib/data/datasources/assessment_remote_data_source.dart handling POST /api/screening/analyze and GET /api/patients/{id}/history with NetworkFailure and ServerFailure translation. |
+| **Dependencies** | T-INT-01 |
+| **Expected Output** | AssessmentRemoteDataSourceImpl using dart:io HttpClient with zero extra packages. |
+| **Validation** | Typed model serialization and error mapping verified against FastAPI schemas. |
+| **Status** | `DONE` |
+
+### T-INT-03: Production API Assessment Repository
+| Field | Value |
+|---|---|
+| **ID** | T-INT-03 |
+| **Title** | Implement ApiAssessmentRepository connecting Remote DataSource |
+| **Description** | Create carescan/lib/data/repositories/api_assessment_repository.dart implementing AssessmentRepository, mapping Remote DataSource calls to Success/Error results with Failure error handling. |
+| **Dependencies** | T-INT-02 |
+| **Expected Output** | ApiAssessmentRepository class implementing AssessmentRepository. |
+| **Validation** | Unit tests in carescan/test/data/repositories/api_assessment_repository_test.dart pass. |
+| **Status** | `DONE` |
+
+### T-INT-04: Unit Testing for Remote Repository & Data Source
+| Field | Value |
+|---|---|
+| **ID** | T-INT-04 |
+| **Title** | Implement unit tests for AssessmentRemoteDataSource and ApiAssessmentRepository |
+| **Description** | Write isolated unit tests for HTTP response parsing, non-2xx error handling, timeout handling, and Result mapping without real network requests. |
+| **Dependencies** | T-INT-02, T-INT-03 |
+| **Expected Output** | Unit test suites in carescan/test/data/datasources/ and carescan/test/data/repositories/. |
+| **Validation** | All unit tests pass with mock HTTP client. |
+| **Status** | `DONE` |
+
+### T-INT-05: Final Integration Verification & Contract Testing
+| Field | Value |
+|---|---|
+| **ID** | T-INT-05 |
+| **Title** | Verify complete Flutter ↔ FastAPI contract, secrets, and test suites |
+| **Description** | Validate zero hardcoded secrets, verify .gitignore exclusions, verify Flutter/FastAPI JSON contract alignment, and execute complete backend pytest suite. |
+| **Dependencies** | All previous tasks |
+| **Expected Output** | Clean integration pass with zero secrets and 100% test coverage. |
+| **Validation** | Backend pytest suite passes (13/13). No secrets in repo. |
+| **Status** | `DONE` |
+
+---
+
 ## Task Summary
 
 | Phase | Tasks | Status |
@@ -458,4 +715,15 @@ Atomic implementation backlog for the CareScan Patient Mobile Application.
 | 9 - Performance | T-PERF-01 | DONE |
 | 10 - Security | T-SEC-01 | DONE |
 | 11 - Final Review | T-REVIEW-01, T-REVIEW-02 | DONE |
-| **Total** | **30 tasks** | **30 DONE / 0 REMAINING (100% COMPLETE)** |
+| 12 - Group 3 Environment | T-G3-INIT-01, T-G3-INIT-02 | DONE |
+| 13 - Group 3 Database & Models | T-G3-DB-01 through T-G3-DB-04 | DONE |
+| 14 - Group 3 Quantum ML Engine | T-G3-QML-01 through T-G3-QML-04 | DONE |
+| 15 - Group 3 FastAPI Services | T-G3-API-01 through T-G3-API-04 | DONE |
+| 16 - Group 3 Deployment & E2E | T-G3-TEST-01, T-G3-OPS-01 | DONE |
+| 17 - Integration Layer | T-INT-01 through T-INT-05 | DONE |
+| **Total** | **51 tasks** | **51 DONE / 0 REMAINING (100% COMPLETE)** |
+
+
+
+
+

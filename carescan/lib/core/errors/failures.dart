@@ -29,6 +29,11 @@ class CameraFailure extends Failure {
   const CameraFailure([super.message = 'Camera Error']);
 }
 
+class NetworkFailure extends Failure {
+  const NetworkFailure([super.message = 'Network connection failure']);
+}
+
 class UnknownFailure extends Failure {
   const UnknownFailure([super.message = 'Unknown Error']);
 }
+
