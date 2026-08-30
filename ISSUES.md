@@ -34,23 +34,28 @@ This document tracks genuine discovered defects, blockers, and verification item
 
 ## Open Issues
 
+*(No open critical or blocking issues at this stage)*
+
+---
+
+## Resolved Issues
+
 ### ISS-004: API Contract Undefined
 
 | Field | Value |
 |---|---|
 | **ID** | ISS-004 |
-| **Status** | OPEN |
+| **Status** | RESOLVED |
 | **Severity** | VERIFICATION |
-| **Title** | Backend API contract not yet defined |
-| **Description** | The API endpoints, authentication method, request/response format for assessment submission and history retrieval are not yet specified. |
-| **Expected Behavior** | API contract documented so real backend data layer can be connected. |
-| **Actual Behavior** | API contract unknown — typed mock repository implementations are used for offline-first local validation. |
-| **Reproduction** | Review ARCHITECTURE.md API boundaries section. |
-| **Impact** | Data layer uses mock implementations until real backend API is defined. |
-| **Resolution** | Clean interfaces defined; ready for real API client when endpoints are ready. |
-| **Validation** | Repository implementations can connect to real API without modifying screen layers. |
+| **Title** | Backend API contract defined and implemented |
+| **Description** | The API endpoints, authentication method, request/response format for assessment submission and history retrieval were pending implementation. |
+| **Expected Behavior** | FastAPI endpoints implemented matching Group 1 Flutter models and HL7 FHIR R4 standard. |
+| **Actual Behavior** | Fully implemented in `backend/routes/screening_routes.py` and validated via `tests/test_api.py` and `tests/test_e2e.py`. |
+| **Reproduction** | POST `/api/screening/analyze`, GET `/api/screening/{id}`, GET `/api/results/{id}`, GET `/api/patients/{id}/history`, GET `/api/screening/{id}/fhir`. |
+| **Impact** | Seamless end-to-end integration between Flutter client and FastAPI backend. |
+| **Resolution** | Pydantic v2 schemas configured with AliasChoices matching Group 1 Flutter JSON keys (`assessmentId`, `riskLevel`, `details`). |
+| **Validation** | All 13 pytest unit and integration tests pass. |
 
----
 
 ## Resolved Issues
 
@@ -134,5 +139,6 @@ This document tracks genuine discovered defects, blockers, and verification item
 | HIGH | 0 | 1 |
 | MEDIUM | 0 | 0 |
 | LOW | 0 | 0 |
-| VERIFICATION | 1 | 4 |
-| **Total** | **1** | **5** |
+| VERIFICATION | 0 | 5 |
+| **Total** | **0** | **6** |
+

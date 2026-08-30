@@ -169,15 +169,20 @@ Repositories are defined as abstract interfaces. Concrete implementations (API-b
 
 ## 8. API Boundaries
 
-The application communicates with a backend API for:
+The application communicates with the Group 3 FastAPI backend API:
 
-- Image submission for assessment
-- Assessment result retrieval
-- Assessment history
-
-`REQUIRES CLARIFICATION` — API contract (endpoints, auth, request/response format) not yet defined.
+| Endpoint | Method | Purpose | Payload / Response |
+|---|---|---|---|
+| `/health` | `GET` | Health check & system status | `{"status": "healthy", "quantum_backend": "aer_simulator"}` |
+| `/api/screening/upload` | `POST` | Image file upload (multipart) | Returns `{"image_path": "...", "patient_id": "..."}` |
+| `/api/screening/analyze` | `POST` | Full QML pipeline execution | Input: `ScreeningCreate`, Returns: `AssessmentResultResponse` |
+| `/api/screening/{id}` | `GET` | Retrieve screening session | Returns: `AssessmentResponse` |
+| `/api/results/{id}` | `GET` | Retrieve assessment result | Returns: `AssessmentResultResponse` |
+| `/api/patients/{id}/history` | `GET` | Patient screening history | Returns: `List[HistoryEntryResponse]` |
+| `/api/screening/{id}/fhir` | `GET` | Interoperable clinical report | Returns: HL7 FHIR R4 `Observation` & `RiskAssessment` |
 
 **Boundary rule**: API interaction is encapsulated in data source classes. No HTTP calls in UI or state layers.
+
 
 ## 9. Image Handling
 
