@@ -1,6 +1,6 @@
-# CareScan — Implementation Tasks
+# ORQIS — Implementation Tasks
 
-Atomic implementation backlog for the CareScan Patient Mobile Application.
+Atomic implementation backlog for the **ORQIS** Patient Mobile Application.
 
 **Rules**:
 - Tasks are small enough to implement and validate independently.
@@ -34,7 +34,7 @@ Atomic implementation backlog for the CareScan Patient Mobile Application.
 |---|---|
 | **ID** | T-INIT-01 |
 | **Title** | Create Flutter project in workspace |
-| **Description** | Run `flutter create` to initialize the CareScan Flutter project in the workspace. Configure `pubspec.yaml` with correct app name, description, and minimum SDK versions. |
+| **Description** | Run `flutter create` to initialize the ORQIS Flutter project in the workspace. Configure `pubspec.yaml` with correct app name, description, and minimum SDK versions. |
 | **Dependencies** | T-ENV-01 |
 | **Expected Output** | Standard Flutter project structure: `lib/main.dart`, `pubspec.yaml`, `test/`, `android/`, `ios/`. |
 | **Validation** | `flutter run` launches the default app on a simulator/emulator. `flutter analyze` passes. |
@@ -46,9 +46,9 @@ Atomic implementation backlog for the CareScan Patient Mobile Application.
 |---|---|
 | **ID** | T-INIT-02 |
 | **Title** | Configure pubspec.yaml and app metadata |
-| **Description** | Set app name (`care_scan`), description, version, Dart SDK constraints, and initial dependencies. Configure Android `applicationId` and iOS `bundleIdentifier`. |
+| **Description** | Set app name (`carescan`), description, version, Dart SDK constraints, and initial dependencies. Configure Android `applicationId` and iOS `bundleIdentifier`. |
 | **Dependencies** | T-INIT-01 |
-| **Expected Output** | `pubspec.yaml` reflects CareScan identity. Platform configs reference correct identifiers. |
+| **Expected Output** | `pubspec.yaml` reflects ORQIS identity. Platform configs reference correct identifiers. |
 | **Validation** | `flutter pub get` succeeds. App builds for both platforms. |
 | **Status** | `DONE` |
 
@@ -442,6 +442,46 @@ Atomic implementation backlog for the CareScan Patient Mobile Application.
 
 ---
 
+## Phase 12: Startup & Authentication Flow
+
+### T-AUTH-01: Startup Splash Screen & Official Logo Integration
+
+| Field | Value |
+|---|---|
+| **ID** | T-AUTH-01 |
+| **Title** | Implement ORQIS Splash Screen with SVG Logo |
+| **Description** | Create animated splash screen featuring the official ORQIS SVG logo, bold brand typography, tagline, and security badge with seamless transition to onboarding. |
+| **Dependencies** | T-DESIGN-01, T-NAV-01 |
+| **Expected Output** | Pixel-perfect splash experience matching official reference mockup. |
+| **Validation** | Unit and widget tests passing; visual layout verified. |
+| **Status** | `DONE` |
+
+### T-AUTH-02: Welcome & Onboarding Gateway
+
+| Field | Value |
+|---|---|
+| **ID** | T-AUTH-02 |
+| **Title** | Implement Welcome screen with quick actions |
+| **Description** | Build Welcome screen with squircle logo emblem, Secure Telemetry indicator, Create Account button, Sign In button, Google auth option, and security badge footer. |
+| **Dependencies** | T-AUTH-01 |
+| **Expected Output** | Fully functional onboarding gateway. |
+| **Validation** | Widget tests verify tap handlers, dialogs, and navigation routes. |
+| **Status** | `DONE` |
+
+### T-AUTH-03: Sign In & Create Account Screens
+
+| Field | Value |
+|---|---|
+| **ID** | T-AUTH-03 |
+| **Title** | Implement Sign In and Create Account screens with validation |
+| **Description** | Implement form cards with email/password input validation, password reveal toggles, forgot password dialog, Google sign-in integration, and direct entry into main app. |
+| **Dependencies** | T-AUTH-02 |
+| **Expected Output** | Accessible, validated login and signup user experience. |
+| **Validation** | 77/77 flutter tests passing; form validation and navigation verified. |
+| **Status** | `DONE` |
+
+---
+
 ## Task Summary
 
 | Phase | Tasks | Status |
@@ -458,4 +498,5 @@ Atomic implementation backlog for the CareScan Patient Mobile Application.
 | 9 - Performance | T-PERF-01 | DONE |
 | 10 - Security | T-SEC-01 | DONE |
 | 11 - Final Review | T-REVIEW-01, T-REVIEW-02 | DONE |
-| **Total** | **30 tasks** | **30 DONE / 0 REMAINING (100% COMPLETE)** |
+| 12 - Startup & Auth | T-AUTH-01 through T-AUTH-03 | DONE |
+| **Total** | **33 tasks** | **33 DONE / 0 REMAINING (100% COMPLETE)** |

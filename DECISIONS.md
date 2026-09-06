@@ -1,6 +1,6 @@
-# CareScan — Decision Log
+# ORQIS — Decision Log
 
-This document records durable architectural, product, and engineering decisions for the CareScan Patient Mobile Application.
+This document records durable architectural, product, and engineering decisions for the **ORQIS** Patient Mobile Application.
 
 **Rules**:
 - Decisions are immutable once `ACCEPTED` (they can be superseded by a new decision, not edited).
@@ -16,8 +16,8 @@ This document records durable architectural, product, and engineering decisions 
 | **ID** | DEC-001 |
 | **Date** | 2026-08-29 |
 | **Status** | ACCEPTED |
-| **Context** | The CareScan Patient Mobile Application needs a clean workspace to establish the project without inheriting technical debt, design decisions, or implementation patterns from any prior project. |
-| **Decision** | CareScan starts as a new, independent project in `/Users/pratyakshranjan/workinggggg`. No code, documentation, configuration, or design decisions are migrated or referenced from any prior project (including QuOra). |
+| **Context** | The ORQIS Patient Mobile Application needs a clean workspace to establish the project without inheriting technical debt, design decisions, or implementation patterns from any prior project. |
+| **Decision** | ORQIS starts as a new, independent project in `/Users/pratyakshranjan/workinggggg`. No code, documentation, configuration, or design decisions are migrated or referenced from any prior project (including QuOra). |
 | **Rationale** | A clean start ensures the project is built on current requirements and the current Stitch design, not outdated assumptions. |
 | **Consequences** | All architecture, code, and configuration must be created from scratch. No shortcuts from prior work. |
 | **Alternatives** | Fork/migrate from prior project — rejected due to risk of inheriting outdated design and technical debt. |
@@ -46,9 +46,9 @@ This document records durable architectural, product, and engineering decisions 
 | **ID** | DEC-003 |
 | **Date** | 2026-08-29 |
 | **Status** | ACCEPTED |
-| **Context** | A prior project (QuOra) exists elsewhere. It must not influence CareScan. |
+| **Context** | A prior project (QuOra) exists elsewhere. It must not influence ORQIS. |
 | **Decision** | QuOra is treated as nonexistent for this project. No migration, reference, comparison, or reuse of any kind. |
-| **Rationale** | CareScan must be built on its own requirements and current design, not on legacy implementation. |
+| **Rationale** | ORQIS must be built on its own requirements and current design, not on legacy implementation. |
 | **Consequences** | Potentially longer initial setup, but cleaner foundation. |
 | **Alternatives** | Selective migration — rejected per explicit project requirement. |
 
@@ -77,7 +77,7 @@ This document records durable architectural, product, and engineering decisions 
 | **Date** | 2026-08-29 |
 | **Status** | ACCEPTED |
 | **Context** | The application needs a cross-platform mobile framework targeting Android and iOS. |
-| **Decision** | Use Flutter with Dart for the CareScan patient application. |
+| **Decision** | Use Flutter with Dart for the ORQIS patient application. |
 | **Rationale** | Flutter provides cross-platform support, strong widget system, good performance, and active ecosystem. Explicitly specified as the project technology. |
 | **Consequences** | All application code is Dart. Platform-specific code uses Flutter's platform channel mechanism when needed. |
 | **Alternatives** | React Native, native Android+iOS — not considered; Flutter specified by project requirements. |
@@ -109,7 +109,7 @@ This document records durable architectural, product, and engineering decisions 
 | **Context** | The project needs both engineering guidance (skills) and project-specific documentation (requirements, architecture, design, tasks, issues, decisions). |
 | **Decision** | Project documentation files (PROJECT.md, REQUIREMENTS.md, ARCHITECTURE.md, etc.) are maintained at the project root, separate from `.agent/skills/`. They serve different purposes. |
 | **Rationale** | Skills are reusable engineering expertise. Project docs are project-specific control files. Mixing them creates confusion. |
-| **Consequences** | Clear separation of concerns. Skills inform engineering. Project docs control the specific CareScan implementation. |
+| **Consequences** | Clear separation of concerns. Skills inform engineering. Project docs control the specific ORQIS implementation. |
 | **Alternatives** | Embed project docs in skills — rejected for clarity. |
 
 ---
@@ -136,7 +136,7 @@ This document records durable architectural, product, and engineering decisions 
 | **ID** | DEC-009 |
 | **Date** | 2026-08-29 |
 | **Status** | ACCEPTED |
-| **Context** | CareScan handles health-related image assessment. It is critical that no clinical behavior is fabricated. |
+| **Context** | ORQIS handles health-related image assessment. It is critical that no clinical behavior is fabricated. |
 | **Decision** | Clinical, ML, diagnostic, or medical functionality must not be invented. If backend/ML behavior is unavailable, use a clean abstraction (UI → Service Interface → Mock). Mock data must be clearly identifiable as test data. |
 | **Rationale** | Invented clinical functionality could mislead users or create liability. |
 | **Consequences** | UI development proceeds with mock services. Real clinical behavior comes only from confirmed backend/ML integration. |
@@ -187,3 +187,49 @@ This document records durable architectural, product, and engineering decisions 
 | **Rationale** | Co-location is idiomatic in Dart/Flutter projects and was the layout established when T-ARCH-02 and T-DATA-01 tests were written. Moving tests to `test/unit/` would be pure reorganisation with no coverage gain, violating the minimal-change rule. All tests pass under `flutter test`. |
 | **Consequences** | The TASKS.md validation command `flutter test test/unit/` is not literally honoured; `flutter test` (full suite) is used instead. |
 | **Alternatives** | Move all unit tests to `test/unit/` — rejected as speculative reorganisation with no functional benefit. |
+
+---
+
+## DEC-012: Global Product Name Consistency — ORQIS
+
+| Field | Value |
+|---|---|
+| **ID** | DEC-012 |
+| **Date** | 2026-09-05 |
+| **Status** | ACCEPTED |
+| **Context** | The official product name for the application is **ORQIS** / **Orqis**. All incorrect occurrences of misspellings (such as `Orquis`/`ORQUIS`) and product branding (formerly `CareScan`) must be consistently replaced across all Dart source code, UI strings, AppBars, Android manifest, iOS Info.plist, and documentation, while preserving the explicit reference to the Google Stitch design project name ("CareScan Mobile Patient Portal"). |
+| **Decision** | Use **ORQIS** as the official product brand across the application code, UI headers, platform metadata, and project documentation. |
+| **Rationale** | Ensures cohesive, professional branding across all patient touchpoints and operating system app launchers. |
+| **Consequences** | App titles, labels, iOS CFBundleDisplayName, Android app label, and documentation uniformly show ORQIS. |
+| **Alternatives** | Inconsistent mixed naming — rejected. |
+
+---
+
+## DEC-013: Startup Splash & Authentication Entry Flow
+
+| Field | Value |
+|---|---|
+| **ID** | DEC-013 |
+| **Date** | 2026-09-05 |
+| **Status** | ACCEPTED |
+| **Context** | The application journey needed a startup and entry authentication experience matching the official ORQIS reference designs: Splash Screen -> Welcome Screen -> Sign In / Create Account -> Main Application. |
+| **Decision** | Implement `SplashScreen`, `WelcomeScreen`, `LoginScreen`, and `CreateAccountScreen` with dedicated routes in `AppRouter` (`/splash`, `/welcome`, `/login`, `/signup`) and responsive layout handling. |
+| **Rationale** | Replicates visual design fidelity with pixel precision while maintaining clean, replaceable architecture. |
+| **Consequences** | All startup navigation flows through the deterministic splash and onboarding/login screens. `flutter test` covers all auth states and screens (77/77 tests passing). |
+| **Alternatives** | Heavyweight external auth backend (Firebase/OAuth) — rejected per minimal dependency rule. |
+
+---
+
+## DEC-014: Official ORQIS Logo Asset Standard & Multi-Screen Integration
+
+| Field | Value |
+|---|---|
+| **ID** | DEC-014 |
+| **Date** | 2026-09-05 |
+| **Status** | ACCEPTED |
+| **Context** | The user provided the official high-resolution ORQIS gradient stylized emblem image (`media_1788596002016.png`). The raw file contained extensive transparent whitespace around the emblem that distorted widget layout sizing and made rendered logos appear excessively small. |
+| **Decision** | Process and tightly crop the official logo to its exact bounding box with transparency, producing high-resolution assets (`assets/logos/orqis_logo.png` and tight viewBox `assets/logos/orqis_logo.svg`). Standardize all brand presentation points (`SplashScreen`, `WelcomeScreen`, `LoginScreen`, `CreateAccountScreen`, and `HomeScreen` header) to use the cropped official asset with proportional aspect ratios and fallback handlers. |
+| **Rationale** | Ensures pixel-crisp, prominent, and visually balanced rendering across all screen densities without layout clipping or whitespace dilution. |
+| **Consequences** | 100% brand consistency and fidelity on all splash, authentication, and in-app dashboard views. |
+| **Alternatives** | Rendering uncropped raw file with ad-hoc padding adjustments — rejected due to fragile scaling and clipping. |
+

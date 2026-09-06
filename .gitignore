@@ -3,9 +3,9 @@
 agentic-awesome-skills/
 
 # Flutter generated/build files
-carescan/build/
-carescan/.dart_tool/
-carescan/.flutter-plugins
-carescan/.flutter-plugins-dependencies
-carescan/.packages
-carescan/.pub-cache/
+orqis/build/
+orqis/.dart_tool/
+orqis/.flutter-plugins
+orqis/.flutter-plugins-dependencies
+orqis/.packages
+orqis/.pub-cache/

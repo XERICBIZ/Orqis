@@ -1,6 +1,6 @@
-# CareScan — Requirements
+# ORQIS — Requirements
 
-This document defines the functional and non-functional requirements for the CareScan Patient Mobile Application.
+This document defines the functional and non-functional requirements for the **ORQIS** Patient Mobile Application.
 
 **Source of truth**: Current Stitch design + Patient App PRD. Requirements not confirmed by these sources are marked `REQUIRES CLARIFICATION`.
 

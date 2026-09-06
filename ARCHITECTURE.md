@@ -1,6 +1,6 @@
-# CareScan — Architecture
+# ORQIS — Architecture
 
-This document defines the technical architecture for the CareScan Patient Mobile Application.
+This document defines the technical architecture for the **ORQIS** Patient Mobile Application.
 
 **Principle**: Use the simplest architecture that supports maintainability, testability, and the stated requirements. Do not over-engineer.
 

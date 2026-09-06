@@ -1,6 +1,6 @@
-# CareScan — Contributing Guide
+# ORQIS — Contributing Guide
 
-Development rules for the CareScan Patient Mobile Application.
+Development rules for the **ORQIS** Patient Mobile Application.
 
 ---
 

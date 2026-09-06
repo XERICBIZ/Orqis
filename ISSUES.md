@@ -1,6 +1,6 @@
-# CareScan — Issue Tracker
+# ORQIS — Issue Tracker
 
-This document tracks genuine discovered defects, blockers, and verification items for the CareScan Patient Mobile Application.
+This document tracks genuine discovered defects, blockers, and verification items for the **ORQIS** Patient Mobile Application.
 
 **Rules**:
 - Only record actual discovered issues — do not invent bugs.

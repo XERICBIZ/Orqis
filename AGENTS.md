@@ -1,6 +1,6 @@
-# CareScan — AI Agent Instructions
+# ORQIS — AI Agent Instructions
 
-This document defines the operating rules and workflow for AI coding agents working on the CareScan Patient Mobile Application.
+This document defines the operating rules and workflow for AI coding agents working on the **ORQIS** Patient Mobile Application.
 
 ---
 
@@ -181,7 +181,7 @@ Before modifying any existing file:
 
 1. Inspect it
 2. Understand its purpose
-3. Confirm it belongs to the current CareScan workspace
+3. Confirm it belongs to the current ORQIS workspace
 4. Confirm modification is necessary
 
 Never blindly overwrite files. Never run destructive commands without clear justification.
@@ -222,7 +222,7 @@ When resolving conflicts, use this priority order:
 8. DECISIONS.md
 9. TASKS.md
 10. ISSUES.md
-11. Existing CareScan implementation
+11. Existing ORQIS implementation
 12. Human-created AAS skills (engineering guidance)
 13. Official external documentation (only when genuinely necessary)
 

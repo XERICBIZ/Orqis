@@ -1,6 +1,6 @@
-# CareScan — Testing Strategy
+# ORQIS — Testing Strategy
 
-This document defines the testing strategy for the CareScan Patient Mobile Application.
+This document defines the testing strategy for the **ORQIS** Patient Mobile Application.
 
 ---
 
